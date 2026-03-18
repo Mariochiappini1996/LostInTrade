@@ -196,7 +196,7 @@ GET  /auth/me                → Profilo corrente
 
 Se ti piace **Lost In Trade**, considera una donazione!
 
-[![PayPal](https://img.shields.io/badge/PayPal-Dona-blue?logo=paypal)](https://paypal.me/lozoigarga)
+[![PayPal](https://img.shields.io/badge/PayPal-Dona-blue?logo=paypal)](https://paypal.me/Chiappini1996)
 
 ---
 
