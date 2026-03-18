@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lost In Trade — by LoZioGarga</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎴</text></svg>"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <!-- LOADING SCREEN -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-logo">
+      <span class="logo-icon">🎴</span>
+      <div class="logo-text">Lost<span>In</span>Trade</div>
+    </div>
+    <div class="loading-bar"><div class="loading-fill"></div></div>
+    <p class="loading-sub">by LoZioGarga</p>
+  </div>
+
+  <!-- LOGIN PAGE -->
+  <div id="login-page" class="page hidden">
+    <div class="login-bg">
+      <div class="login-grid"></div>
+      <div class="login-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+      </div>
+    </div>
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-logo">
+          <span class="logo-icon-lg">🎴</span>
+          <h1>Lost<span>In</span>Trade</h1>
+          <p>Il sistema di aste real-time più elettrico del web</p>
+        </div>
+        <div class="login-divider"><span>Accedi con</span></div>
+        <div class="login-providers">
+          <a href="/auth/twitch" class="btn-provider btn-twitch">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>
+            Twitch
+          </a>
+          <a href="/auth/tiktok" class="btn-provider btn-tiktok">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+            TikTok
+          </a>
+        </div>
+        <div class="login-demo">
+          <div class="demo-divider"><span>oppure entra in modalità demo</span></div>
+          <div class="demo-form">
+            <input type="text" id="demo-username" placeholder="Il tuo username..." maxlength="20" autocomplete="off"/>
+            <button id="demo-login-btn" class="btn-demo">Entra →</button>
+          </div>
+          <p class="demo-note">⚠️ La modalità demo non richiede registrazione</p>
+        </div>
+        <div class="login-footer">
+          <span>Progetto creato da</span>
+          <strong>LoZioGarga</strong>
+          <a href="https://paypal.me/Chiappini1996" target="_blank" class="support-link">❤️ Supporta il progetto</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app" class="hidden">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <span>🎴</span>
+          <span class="sidebar-brand">LiT</span>
+        </div>
+        <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+      </div>
+
+      <div class="user-pill">
+        <img id="user-avatar" src="" alt="avatar" class="user-avatar-sm"/>
+        <div class="user-info-sm">
+          <span id="user-username" class="user-username-sm"></span>
+          <span id="user-provider" class="user-provider-sm"></span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="rooms">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Stanze</span>
+        </button>
+        <button class="nav-item" data-view="leaderboard">
+          <span class="nav-icon">🏆</span>
+          <span class="nav-label">Classifica</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="https://paypal.me/lozoigarga" target="_blank" class="support-btn">
+          <span>❤️</span>
+          <span>Supporta</span>
+        </a>
+        <button id="logout-btn" class="logout-btn">
+          <span>↩</span>
+          <span>Esci</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <button class="topbar-menu" id="topbar-menu">☰</button>
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+        <div class="topbar-actions">
+          <div class="connection-dot" id="conn-dot" title="Connessione"></div>
+          <div class="notif-bell" id="notif-btn">
+            🔔
+            <span class="notif-badge hidden" id="notif-badge">0</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- NOTIFICATIONS PANEL -->
+      <div class="notif-panel hidden" id="notif-panel">
+        <div class="notif-header">
+          <span>Notifiche</span>
+          <button id="notif-clear">✕ Cancella</button>
+        </div>
+        <div class="notif-list" id="notif-list">
+          <p class="notif-empty">Nessuna notifica</p>
+        </div>
+      </div>
+
+      <!-- DASHBOARD VIEW -->
+      <div id="view-dashboard" class="view active">
+        <div class="view-header">
+          <h2>Dashboard</h2>
+          <p>Benvenuto nel sistema di aste più elettrico del web ⚡</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-active">0</div>
+              <div class="stat-label">Aste Attive</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-online">1</div>
+              <div class="stat-label">Online</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🏠</div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-rooms">5</div>
+              <div class="stat-label">Stanze</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🎯</div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-wins">0</div>
+              <div class="stat-label">Tue Vittorie</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h3>Aste in corso 🔴</h3>
+          <button class="btn-refresh" id="refresh-auctions">↺ Aggiorna</button>
+        </div>
+        <div class="auctions-grid" id="dashboard-auctions">
+          <div class="empty-state">
+            <span>🎴</span>
+            <p>Nessuna asta attiva</p>
+            <small>Entra in una stanza per iniziare!</small>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h3>Stanze popolari</h3>
+        </div>
+        <div class="rooms-preview" id="rooms-preview"></div>
+      </div>
+
+      <!-- ROOMS VIEW -->
+      <div id="view-rooms" class="view hidden">
+        <div class="view-header">
+          <h2>Stanze</h2>
+          <p>Scegli la tua categoria e partecipa alle aste</p>
+        </div>
+        <div class="rooms-grid" id="rooms-grid"></div>
+      </div>
+
+      <!-- ROOM DETAIL VIEW -->
+      <div id="view-room-detail" class="view hidden">
+        <div class="room-detail-header">
+          <button class="btn-back" id="back-to-rooms">← Stanze</button>
+          <div class="room-detail-info">
+            <span class="room-detail-icon" id="rd-icon">⚡</span>
+            <div>
+              <h2 id="rd-name">Nome Stanza</h2>
+              <p id="rd-desc">Descrizione</p>
+            </div>
+          </div>
+          <div class="room-detail-meta">
+            <span class="users-count"><span id="rd-users">0</span> online</span>
+            <button class="btn-create-auction" id="create-auction-btn">+ Nuova Asta</button>
+          </div>
+        </div>
+
+        <div class="room-layout">
+          <!-- Auctions column -->
+          <div class="room-auctions-col">
+            <h3 class="col-title">Aste in corso</h3>
+            <div id="room-auctions-list" class="room-auctions-list">
+              <div class="empty-state small">
+                <span>🎴</span>
+                <p>Nessuna asta attiva</p>
+              </div>
+            </div>
+          </div>
+          <!-- Chat column -->
+          <div class="room-chat-col">
+            <h3 class="col-title">Chat Stanza 💬</h3>
+            <div class="chat-messages" id="chat-messages"></div>
+            <div class="chat-input-row">
+              <input type="text" id="chat-input" placeholder="Scrivi un messaggio..." maxlength="200"/>
+              <button id="chat-send">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEADERBOARD VIEW -->
+      <div id="view-leaderboard" class="view hidden">
+        <div class="view-header">
+          <h2>Classifica 🏆</h2>
+          <p>I top trader della piattaforma</p>
+        </div>
+        <div class="leaderboard-table" id="leaderboard-table">
+          <div class="empty-state"><span>🏆</span><p>Classifica vuota</p></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- CREATE AUCTION MODAL -->
+  <div class="modal-overlay hidden" id="create-auction-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🎴 Nuova Asta</h3>
+        <button class="modal-close" id="close-create-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label>Nome Oggetto *</label>
+            <input type="text" id="auction-name" placeholder="Es: Charizard EX - PSA 10" maxlength="80"/>
+          </div>
+          <div class="form-group full-width">
+            <label>Immagine Prodotto</label>
+            <div class="image-upload-area" id="image-upload-area">
+              <input type="file" id="image-file" accept="image/*" hidden/>
+              <div class="upload-placeholder" id="upload-placeholder">
+                <span>📷</span>
+                <p>Clicca per caricare o incolla un URL</p>
+              </div>
+              <img id="image-preview" class="hidden" alt="preview"/>
+            </div>
+            <input type="text" id="image-url" placeholder="Oppure incolla URL immagine..." class="url-input"/>
+          </div>
+          <div class="form-group">
+            <label>Valore Iniziale (crediti) *</label>
+            <input type="number" id="auction-start" min="1" max="999999" placeholder="100" value="100"/>
+          </div>
+          <div class="form-group">
+            <label>Rilancio Minimo *</label>
+            <input type="number" id="auction-increment" min="1" max="10000" placeholder="10" value="10"/>
+          </div>
+          <div class="form-group">
+            <label>Durata (secondi) *</label>
+            <select id="auction-duration">
+              <option value="60">1 minuto</option>
+              <option value="120">2 minuti</option>
+              <option value="180">3 minuti</option>
+              <option value="300" selected>5 minuti</option>
+              <option value="600">10 minuti</option>
+              <option value="900">15 minuti</option>
+              <option value="1800">30 minuti</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Prezzo di Riserva</label>
+            <div class="reserve-row">
+              <label class="toggle">
+                <input type="checkbox" id="reserve-active"/>
+                <span class="toggle-track"></span>
+              </label>
+              <input type="number" id="auction-reserve" placeholder="Prezzo di riserva" min="1" disabled/>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" id="cancel-create">Annulla</button>
+        <button class="btn-primary" id="submit-create">🔥 Lancia Asta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUCTION DETAIL MODAL -->
+  <div class="modal-overlay hidden" id="auction-modal">
+    <div class="modal auction-modal">
+      <div class="modal-header">
+        <h3 id="am-name">Nome Asta</h3>
+        <button class="modal-close" id="close-auction-modal">✕</button>
+      </div>
+      <div class="auction-modal-body">
+        <div class="auction-img-col">
+          <img id="am-image" src="" alt="product" class="auction-detail-img"/>
+          <div class="auction-timer-big" id="am-timer">--:--</div>
+          <div class="auction-reserve-status" id="am-reserve"></div>
+        </div>
+        <div class="auction-bid-col">
+          <div class="current-bid-block">
+            <span class="bid-label">Offerta Attuale</span>
+            <div class="bid-amount" id="am-current-bid">0</div>
+            <div class="bid-leader" id="am-bidder">Nessuna offerta</div>
+          </div>
+          <div class="bid-form">
+            <div class="bid-suggestion-row" id="bid-suggestions"></div>
+            <div class="bid-input-row">
+              <input type="number" id="bid-amount" placeholder="La tua offerta..." min="1"/>
+              <button class="btn-bid" id="submit-bid">⚡ Offri</button>
+            </div>
+            <p class="bid-hint" id="bid-hint"></p>
+          </div>
+          <div class="bid-history">
+            <h4>Storico Rilanci</h4>
+            <div class="bid-history-list" id="bid-history-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WINNER OVERLAY -->
+  <div class="winner-overlay hidden" id="winner-overlay">
+    <div class="winner-bg">
+      <div class="confetti-container" id="confetti"></div>
+    </div>
+    <div class="winner-card">
+      <div class="winner-trophy">🏆</div>
+      <h2 class="winner-title">ASTA TERMINATA!</h2>
+      <div class="winner-item-name" id="winner-item-name"></div>
+      <img class="winner-img" id="winner-img" src="" alt=""/>
+      <div class="winner-label">Vincitore</div>
+      <div class="winner-username" id="winner-username">---</div>
+      <div class="winner-bid">Offerta finale: <span id="winner-bid">0</span> crediti</div>
+      <button class="btn-winner-close" id="winner-close">Continua →</button>
+    </div>
+  </div>
+
+  <!-- OUTBID TOAST -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
