@@ -1,5 +1,5 @@
 # 🎴 Lost In Trade
-### Sistema di Aste Real-Time · by **LoZioGarga**
+### Sistema di Aste Real-Time · by **Mario Chiappini**
 
 > Piattaforma moderna per aste online real-time di carte collezionabili (Pokémon, Yu-Gi-Oh!, One Piece, ecc.) — senza denaro reale.
 
